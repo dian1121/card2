@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师节贺卡 - 致引路人</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Ma Shan Zheng', cursive;
+            background: linear-gradient(135deg, #1e90ff, #4169e1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .card {
+            width: 80%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            color: #4169e1;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .signature {
+            font-size: 1.3rem;
+            color: #4169e1;
+            font-weight: bold;
+        }
+        
+        .petal {
+            position: absolute;
+            background-color: #87CEFA;
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            animation: falling linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes falling {
+            0% {
+                transform: translateY(-10%) rotate(0deg);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .card {
+                width: 90%;
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>致引路人</h1>
+        <div class="message">
+            三只尺规画不出您胸中的浩瀚星辰，<br>
+            半截粉笔写不尽您眼里的殷切期待。<br>
+            谢谢您把'不可能'变成'再试试'，<br>
+            让我们相信每个平凡日子都能绽放奇迹。
+        </div>
+        <div class="signature">教师节快乐，愿您收获比春风更暖的拥抱。</div>
+    </div>
+
+    <script>
+        function createPetals() {
+            const petalCount = 30;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                const size = Math.random() * 15 + 5;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.top = `-${size}px`;
+                
+                const duration = Math.random() * 10 + 5;
+                petal.style.animationDuration = `${duration}s`;
+                
+                const delay = Math.random() * 5;
+                petal.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(petal);
+            }
+        }
+        
+        window.onload = createPetals;
+    </script>
+</body>
+</html>
